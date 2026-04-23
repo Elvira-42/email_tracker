@@ -1,0 +1,6 @@
+anthropic>=0.40.0
+pydantic>=2.0
+google-api-python-client>=2.140
+google-auth-httplib2>=0.2
+google-auth-oauthlib>=1.2
+python-dotenv>=1.0
