@@ -2,12 +2,29 @@
 .env
 credentials.json
 token.json
+*.pem
+*.key
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+*.egg_info/
+
+# Local data
+*.db
+*.sqlite
+*.sqlite3
+data/
+logs/
 
 # IDE
 .vscode/
+.idea/
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
