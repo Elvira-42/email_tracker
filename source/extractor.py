@@ -73,6 +73,12 @@ Rules:
   - rejection: explicit no
   - withdrawal_by_me: the user wrote to withdraw (outgoing email)
   - other: anything else (e.g. event invitations, GDPR notices, newsletters slipped through)
+- Read the entire email body before classifying. Many rejections open with polite language ("Thank you for your interest", "We appreciate the time you took to apply") that resembles a confirmation. The classification depends on the decision conveyed, not the opening tone. Look specifically for phrases indicating a decision has been made:
+  - "we have decided to move forward with other candidates" → rejection
+  - "we will not be progressing your application" → rejection
+  - "unfortunately" near a decision verb → rejection
+  - "we received your application" with no decision stated → application_confirmation
+  - "we'd like to invite you" → interview_invite or screening_invite
 - If multiple types fit, pick the most advanced stage (offer > interview_invite > recruiter_reply > confirmation).
 - Set `confidence` to 'low' if you had to guess the company or role, or if the email is ambiguous between types.
 - Do not hallucinate dates. If no date is stated in the body, return null for `relevant_date`."""
