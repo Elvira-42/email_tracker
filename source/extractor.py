@@ -30,11 +30,14 @@ class ExtractedEmail(BaseModel):
     company: Optional[str] = Field(
         description="Hiring company name, normalised (e.g. 'ING', not 'ING Bank N.V.'). None if unclear."
     )
+    recruiter: Optional[str] = Field(
+        description="Name of recruiting agency if the email is from one. Otherwise None."
+    )
     role: Optional[str] = Field(
         description="Job title as stated in the email. None if not mentioned."
     )
     email_type: EmailType
-    relevant_date: Optional[date] = Field(
+    event_date: Optional[date] = Field(
         description="Date the email refers to (e.g. interview date for an invite, application submission date if stated). None if not present; caller will fall back to received date."
     )
     language: Literal["en", "nl", "other"]
