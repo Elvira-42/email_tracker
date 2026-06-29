@@ -38,7 +38,7 @@ class ExtractedEmail(BaseModel):
     )
     email_type: EmailType
     event_date: Optional[date] = Field(
-        description="Date the email refers to (e.g. interview date for an invite, application submission date if stated). None if not present; caller will fall back to received date."
+        description="A date explicitly mentioned in the email body that refers to a future or past event (e.g. interview date, assessment deadline, application submission date). Return null if no such date is mentioned in the body. Do NOT use the email's received date as a fallback."
     )
     language: Literal["en", "nl", "other"]
     confidence: Literal["high", "medium", "low"] = Field(
@@ -73,14 +73,14 @@ Rules:
   - rejection: explicit no
   - withdrawal_by_me: the user wrote to withdraw (outgoing email)
   - other: anything else (e.g. event invitations, GDPR notices, newsletters slipped through)
-- Read the entire email body before classifying. Many rejections open with polite language ("Thank you for your interest", "We appreciate the time you took to apply") that resembles a confirmation. The classification depends on the decision conveyed, not the opening tone. Look specifically for phrases indicating a decision has been made:
-  - "we have decided to move forward with other candidates" → rejection
-  - "we will not be progressing your application" → rejection
-  - "unfortunately" near a decision verb → rejection
-  - "we received your application" with no decision stated → application_confirmation
-  - "we'd like to invite you" → interview_invite or screening_invite
+- Before classifying, identify whether the email contains a final decision about the application. A "final decision" means an explicit statement that:
+  (a) the application has been declined/the user is not progressing → rejection
+  (b) the user is being offered the role → offer
+  (c) the user is being invited to a next stage (interview, assessment, screening) → the matching invite type
+  If a final decision is present anywhere in the email body, that determines the classification, regardless of polite opening language. Application_confirmation is reserved for emails that ONLY confirm receipt of an application without communicating any further decision.
 - If multiple types fit, pick the most advanced stage (offer > interview_invite > recruiter_reply > confirmation).
 - Set `confidence` to 'low' if you had to guess the company or role, or if the email is ambiguous between types.
+- event_date must be null unless a specific date appears in the email body referring to an event. The email's received date is not a fallback; the caller already has it separately.
 - Do not hallucinate dates. If no date is stated in the body, return null for `relevant_date`."""
 
 
