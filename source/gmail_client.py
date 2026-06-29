@@ -14,6 +14,7 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
+from google.auth.exceptions import RefreshError
 
 # Read-only is enough — we never modify or send mail.
 SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
@@ -43,13 +44,15 @@ def _authenticate():
     # If creds are missing or stale, refresh or re-run the flow.
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
+            try:
+                creds.refresh(Request())
+            except RefreshError:
+                # Token revoked or expired beyond refresh — fall through to re-auth
+                creds = None
+
+        if not creds:
             if not CREDENTIALS_PATH.exists():
-                raise FileNotFoundError(
-                    f"{CREDENTIALS_PATH} not found. Download OAuth client credentials "
-                    "from Google Cloud Console and place them in the project root."
-                )
+                raise FileNotFoundError(...)
             flow = InstalledAppFlow.from_client_secrets_file(str(CREDENTIALS_PATH), SCOPES)
             creds = flow.run_local_server(port=0)
 
