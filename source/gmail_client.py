@@ -95,32 +95,31 @@ def _decode_body(data: str) -> str:
     return decoded.decode("utf-8", errors="replace")
 
 
+def _collect_text_parts(payload: dict) -> tuple[str | None, str | None]:
+    """Walk the MIME tree; return (best plain text body, best html body)."""
+    plain = None
+    html = None
+    mime = payload.get("mimeType", "")
+    data = payload.get("body", {}).get("data")
+
+    if data and mime == "text/plain":
+        plain = _decode_body(data)
+    elif data and mime == "text/html":
+        html = _decode_body(data)
+
+    for part in payload.get("parts", []):
+        part_plain, part_html = _collect_text_parts(part)
+        if part_plain and plain is None:
+            plain = part_plain
+        if part_html and html is None:
+            html = part_html
+
+    return plain, html
+
+
 def _extract_body(payload: dict) -> str:
-    """
-    Walk the (possibly nested) MIME parts and return the best text body we can find.
-    Prefer text/plain; fall back to text/html (raw, not stripped — extractor handles it).
-    """
-    # Simple case: not multipart, body is directly on the payload.
-    mime_type = payload.get("mimeType", "")
-    body_data = payload.get("body", {}).get("data")
-    if body_data and mime_type.startswith("text/"):
-        return _decode_body(body_data)
-
-    # Multipart: recurse through parts, prefer plain text.
-    parts = payload.get("parts", [])
-    plain_body = None
-    html_body = None
-    for part in parts:
-        text = _extract_body(part)  # recursive — handles nested multipart/alternative
-        if not text:
-            continue
-        if part.get("mimeType") == "text/plain" and plain_body is None:
-            plain_body = text
-        elif part.get("mimeType") == "text/html" and html_body is None:
-            html_body = text
-
-    return plain_body or html_body or ""
-
+    plain, html = _collect_text_parts(payload)
+    return plain or html or ""
 
 def _header(headers: list[dict], name: str) -> str:
     """Look up a header value by name, case-insensitive. Empty string if absent."""
