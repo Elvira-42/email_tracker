@@ -52,7 +52,7 @@ def _authenticate():
 
         if not creds:
             if not CREDENTIALS_PATH.exists():
-                raise FileNotFoundError(...)
+                raise FileNotFoundError('credentials.json not found. Download from Google Cloud Console')
             flow = InstalledAppFlow.from_client_secrets_file(str(CREDENTIALS_PATH), SCOPES)
             creds = flow.run_local_server(port=0)
 
