@@ -7,12 +7,14 @@ A personal tool that reads job-application emails from Gmail and produces a stru
 1. Fetches emails labelled `work` from Gmail (label applied manually by the user).
 2. Extracts structured data from each email using the Anthropic API: company, role, email type, relevant date.
 3. Groups emails into applications by company and role.
-4. Stores everything in a local SQLite database.
+4. Stores everything in a local csv file.
 5. Flags applications with no response after a configurable threshold.
 
 ## Status
 
-Work in progress. Currently scaffolding.
+Work in progress. 
+Step 5 not currently implemented.
+Inconsistencies remain in the grouper logic to correctly group all emails pertaining to the same application and for handling None values in the company and/or role fields.
 
 ## Setup
 
@@ -26,7 +28,7 @@ cp .env.example .env
 # then fill in .env with real values
 ```
 
-Gmail access requires OAuth credentials from Google Cloud Console (see `docs/gmail_setup.md` — TODO).
+Gmail access requires OAuth credentials from Google Cloud Console (see `docs/gmail_setup.md`).
 
 ## Project structure
 src/
