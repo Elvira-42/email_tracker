@@ -8,7 +8,7 @@ A personal tool that reads job-application emails from Gmail and produces a stru
 2. Extracts structured data from each email using the Anthropic API: company, role, email type, relevant date.
 3. Groups emails into applications by company and role.
 4. Stores everything in a local csv file.
-5. Flags applications with no response after a configurable threshold.
+5. Flags applications with no response after a configurable threshold (TODO).
 
 ## Status
 
