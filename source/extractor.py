@@ -86,7 +86,16 @@ Rules:
 
 def extract(email_subject: str, email_from: str, email_body: str, received_date: date) -> ExtractedEmail:
 
-    """Extract structured data from a single email."""
+    """
+    Function to extract structured data from a single email.
+    In:
+        - email_subject: ParsedEmail.subject
+        - email_from: ParsedEmail.from
+        - email_body: ParsedEmail.body
+        - received_date: ParsedEmail.received_date
+    Out:
+        - ExtractedEmail object
+    """
     user_content = f"""Subject: {email_subject}
                     From: {email_from}
                     Received: {received_date.isoformat()}
@@ -109,8 +118,10 @@ def extract(email_subject: str, email_from: str, email_body: str, received_date:
     return ExtractedEmail(**json.loads(raw))
 
 
+
+
 if __name__ == "__main__":
-    # Quick smoke test — run `python -m src.extractor` from project root
+    # Quick test —> run `python -m src.extractor` from project root
     sample = extract(
         email_subject="Bevestiging van je sollicitatie — Data Scientist",
         email_from="careers@asr.nl",

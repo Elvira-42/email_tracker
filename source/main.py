@@ -6,9 +6,7 @@ import sys
 
 
 def run(limit: int | None = None) -> None:
-    """Fetch labelled emails, extract any new ones, persist to the store.
-
-    Idempotent: re-running only extracts emails not already in the store.
+    """Fetch labelled emails, extract any new ones, persist to the store (re-running only extracts emails not already in the store).
     """
     df = store.load()
     n_before = len(df)

@@ -35,8 +35,13 @@ COLUMNS = [
 
 
 def load(path: Path = DEFAULT_STORE_PATH) -> pd.DataFrame:
-    """Load the store from CSV, or return an empty DataFrame with the right columns
+    """
+    Function to load the store from CSV, or return an empty DataFrame with the right columns
     if the file doesn't exist yet.
+    In:
+        - path: path to email store
+    Out:
+        - DataFrame with email information (one email per row) or empty df
     """
 
     col_types = {
@@ -68,7 +73,11 @@ def load(path: Path = DEFAULT_STORE_PATH) -> pd.DataFrame:
 
 
 def save(df_updated: pd.DataFrame, path: Path = DEFAULT_STORE_PATH) -> None:
-    """Write the DataFrame to CSV atomically.
+    """
+    Function to write the DataFrame to CSV.
+    In:
+        - df_updated: DataFrame with updates
+        - path: path to email store
     """
     tmp_path = path.with_suffix(path.suffix + ".tmp")
     df_updated.to_csv(tmp_path, index=False)
@@ -77,9 +86,7 @@ def save(df_updated: pd.DataFrame, path: Path = DEFAULT_STORE_PATH) -> None:
 
 
 def has_message(df: pd.DataFrame, message_id: str) -> bool:
-    """Return True if a row with this message_id already exists in the store.
-    
-    Used by the pipeline to skip extraction for already-processed emails.
+    """Returns True if a row with this message_id already exists in the store. Used by the pipeline to skip extraction for already-processed emails.
     """
     if message_id in df['message_id'].values:
         return True
@@ -87,12 +94,15 @@ def has_message(df: pd.DataFrame, message_id: str) -> bool:
         return False
 
 
-def upsert(
-    df: pd.DataFrame,
-    parsed: ParsedEmail,
-    extracted: ExtractedEmail,
-) -> pd.DataFrame:
-    """Insert or update a row for this email.
+def upsert( df: pd.DataFrame, parsed: ParsedEmail, extracted: ExtractedEmail) -> pd.DataFrame:
+    """
+    Function to insert or update a row for an email.
+    In:
+        - df: DataFrame with emails
+        - parsed: ParsedEmail object (fields extracted through Gmail API)
+        - extracted: ExtractedEmail object (fields extracted using Anthropic API)
+    Out: 
+        - DataFrame with updated information
     """
     #build new entry for the data frame
     extraction_time = datetime.now(tz=timezone.utc)
